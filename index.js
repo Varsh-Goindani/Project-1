@@ -7,6 +7,7 @@ const app = express();
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 app.get('/users', (req, res) => {
+    res.setHeader('x-name' , 'varsh');
     res.json(users);
 });
 app.get('/users/:id', (req, res) => {
@@ -20,9 +21,12 @@ app.get('/users/:id', (req, res) => {
 });
 app.post('/users', (req, res) => {
     const body = req.body;
+    if(!body.name || !body.email || !body.gender || !body.status){
+        return res.status(400).json({status: 'all information required'})
+    }
     users.push({...body, id: users.length + 1});
     fs.writeFile('MOCK_DATA.json', JSON.stringify(users) , (err , data) => {
-        return res.json({status: 'success'});
+        return res.status(201).json({status: 'success'});
     });
 })   
 
